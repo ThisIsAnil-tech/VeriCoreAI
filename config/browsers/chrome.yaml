@@ -1,0 +1,28 @@
+capabilities:
+  browserName: "chrome"
+  acceptInsecureCerts: true
+arguments:
+  - "--start-maximized"
+  - "--disable-gpu"
+  - "--no-sandbox"
+  - "--disable-dev-shm-usage"
+  - "--disable-extensions"
+preferences:
+  download.default_directory: "downloads"
+  profile.default_content_settings.popups: 0
+window_size:
+  width: 1920
+  height: 1080
+viewport:
+  width: 1920
+  height: 1080
+devices:
+  desktop:
+    width: 1920
+    height: 1080
+  tablet:
+    width: 768
+    height: 1024
+  mobile:
+    width: 375
+    height: 667

@@ -1,0 +1,21 @@
+# Global testing parameters
+default:
+  env: "dev"                # dev, staging, prod
+  driver_type: "selenium"   # selenium, playwright
+  browser: "chrome"         # chrome, firefox, edge
+  headless: false
+  timeout: 10               # default explicit wait in seconds
+  highlight_elements: true  # dynamic element highlighting for visual validation
+  take_screenshots: true    # capture on failure
+  record_video: false        # record playwright executions (if supported)
+
+# Parallel execution settings
+parallel:
+  enabled: true
+  workers: "auto"
+
+# Report details
+reporting:
+  html_report_path: "reports/html-reports/report.html"
+  allure_results_path: "reports/allure-results"
+  log_level: "INFO"

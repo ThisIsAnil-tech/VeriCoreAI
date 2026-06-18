@@ -1,0 +1,29 @@
+capabilities:
+  browserName: "firefox"
+  acceptInsecureCerts: true
+arguments:
+  - "-width"
+  - "1920"
+  - "-height"
+  - "1080"
+  - "--private"
+preferences:
+  browser.download.folderList: 2
+  browser.download.dir: "downloads"
+  browser.helperApps.neverAsk.saveToDisk: "application/pdf,text/plain,application/octet-stream"
+window_size:
+  width: 1920
+  height: 1080
+viewport:
+  width: 1920
+  height: 1080
+devices:
+  desktop:
+    width: 1920
+    height: 1080
+  tablet:
+    width: 768
+    height: 1024
+  mobile:
+    width: 375
+    height: 667

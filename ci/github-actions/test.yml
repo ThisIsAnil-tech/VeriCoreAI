@@ -1,0 +1,79 @@
+name: Web Application Automation Tests
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    - cron: '0 0 * * *' # Run daily at midnight
+  workflow_dispatch:
+    inputs:
+      driver_type:
+        description: 'Driver Engine (selenium or playwright)'
+        required: true
+        default: 'playwright'
+      browser:
+        description: 'Target Browser (chrome, firefox, edge)'
+        required: true
+        default: 'chrome'
+      env:
+        description: 'Test Environment (dev, staging, production)'
+        required: true
+        default: 'dev'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        browser: [chrome, firefox]
+        driver_type: [playwright, selenium]
+      fail-fast: false
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    - name: Set up Python 3.9
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+        cache: 'pip'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements/dev.txt
+        pip install -e .
+
+    - name: Install Playwright browsers (if playwright runs)
+      if: matrix.driver_type == 'playwright'
+      run: playwright install --with-deps
+
+    - name: Set up Chrome (for Selenium tests)
+      if: matrix.driver_type == 'selenium' && matrix.browser == 'chrome'
+      uses: browser-actions/setup-chrome@v1
+
+    - name: Set up Firefox (for Selenium tests)
+      if: matrix.driver_type == 'selenium' && matrix.browser == 'firefox'
+      uses: browser-actions/setup-firefox@v1
+
+    - name: Run test suite
+      run: |
+        pytest --driver-type=${{ matrix.driver_type }} --browser=${{ matrix.browser }} --env=${{ github.event.inputs.env || 'dev' }} --headless=true
+
+    - name: Upload HTML report
+      if: always()
+      uses: actions/upload-artifact@v3
+      with:
+        name: pytest-html-reports-${{ matrix.driver_type }}-${{ matrix.browser }}
+        path: reports/html-reports/
+
+    - name: Upload Allure results
+      if: always()
+      uses: actions/upload-artifact@v3
+      with:
+        name: allure-results-${{ matrix.driver_type }}-${{ matrix.browser }}
+        path: reports/allure-results/

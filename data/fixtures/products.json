@@ -1,0 +1,23 @@
+[
+  {
+    "id": 101,
+    "name": "Professional Laptop Pro",
+    "category": "Electronics",
+    "price": 1299.99,
+    "in_stock": true
+  },
+  {
+    "id": 102,
+    "name": "Wireless Noise Cancelling Headphones",
+    "category": "Electronics",
+    "price": 249.99,
+    "in_stock": true
+  },
+  {
+    "id": 103,
+    "name": "Ergonomic Office Chair",
+    "category": "Furniture",
+    "price": 349.50,
+    "in_stock": false
+  }
+]

@@ -1,0 +1,66 @@
+=========================================================
+      VeriCore Automation Framework Execution Guide
+=========================================================
+
+1. SETUP VIRTUAL ENVIRONMENT (First Time Setup)
+-----------------------------------------------
+Run these commands in your terminal to set up a virtual environment and install dependencies:
+
+# Create virtual environment
+python -m venv venv
+
+# Activate virtual environment
+# On Windows (CMD / PowerShell):
+.\venv\Scripts\activate
+
+# On macOS / Linux:
+source venv/bin/activate
+
+# Install dependencies and local workspace in editable mode
+pip install -r requirements/dev.txt
+pip install -e .
+
+# Install Playwright browser engines
+playwright install
+
+
+2. RUN TEST SUITE
+------------------
+With the virtual environment active, invoke tests using the commands below.
+(The framework automatically spins up a local mock web server on port 8085 during execution, so no external application is needed!)
+
+# Run using default Selenium Chrome config:
+pytest
+
+# Run using Playwright Chromium:
+pytest --driver-type=playwright --browser=chrome
+
+# Run using Playwright Firefox in headless mode:
+pytest --driver-type=playwright --browser=firefox --headless=true
+
+# Run tests in parallel (xdist):
+pytest -n auto
+
+# Run only smoke-tagged tests:
+pytest -m smoke
+
+# Run only login-tagged tests:
+pytest -m login
+
+
+3. VIEW TEST REPORTS & LOGS
+----------------------------
+- HTML report: Open `reports/html-reports/report.html` in any browser.
+- Logging file: Check `reports/logs/automation.log` for execution logs.
+- Allure report (Requires Allure command-line tool installed):
+  allure serve reports/allure-results
+
+
+4. CONTAINERIZED EXECUTION (Docker)
+------------------------------------
+Run the entire suite inside a Docker container without setting up python locally:
+
+# Start tests inside docker
+docker-compose -f docker/docker-compose.yml up --build
+
+# HTML reports and logs will map automatically to your local reports/ folder.

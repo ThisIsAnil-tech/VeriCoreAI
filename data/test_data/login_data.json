@@ -1,0 +1,28 @@
+{
+  "valid_user": {
+    "username": "tomsmith",
+    "password": "SuperSecretPassword!"
+  },
+  "invalid_users": [
+    {
+      "username": "wronguser",
+      "password": "SuperSecretPassword!",
+      "expected_error": "Your username is invalid!"
+    },
+    {
+      "username": "tomsmith",
+      "password": "WrongPassword!",
+      "expected_error": "Your username is invalid!"
+    },
+    {
+      "username": "",
+      "password": "password123",
+      "expected_error": "Your username is invalid!"
+    }
+  ],
+  "locked_user": {
+    "username": "locked_user",
+    "password": "password123",
+    "expected_error": "Your account has been locked."
+  }
+}

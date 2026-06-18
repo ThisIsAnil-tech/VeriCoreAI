@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "role": "admin",
+    "email": "admin@example.com",
+    "username": "tomsmith",
+    "password": "SuperSecretPassword!",
+    "status": "active"
+  },
+  {
+    "id": 2,
+    "role": "user",
+    "email": "user@example.com",
+    "username": "user123",
+    "password": "password123",
+    "status": "active"
+  },
+  {
+    "id": 3,
+    "role": "guest",
+    "email": "guest@example.com",
+    "username": "guest_user",
+    "password": "password123",
+    "status": "locked"
+  }
+]

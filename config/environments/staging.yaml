@@ -1,0 +1,19 @@
+base_url: "https://the-internet.herokuapp.com"
+api_url: "https://jsonplaceholder.typicode.com"
+api_timeout: 10
+users:
+  admin:
+    username: "tomsmith"
+    password: "SuperSecretPassword!"
+  regular:
+    username: "user_staging"
+    password: "password123"
+  locked:
+    username: "locked_staging"
+    password: "password123"
+database:
+  host: "staging-db.local"
+  port: 5432
+  name: "vericore_staging"
+  user: "staging_user"
+  pass: "staging_pass"

@@ -1,0 +1,20 @@
+{
+  "update_profiles": [
+    {
+      "first_name": "John",
+      "last_name": "Doe",
+      "phone": "+1-555-0199",
+      "bio": "Lead QA engineer specializing in UI automation."
+    },
+    {
+      "first_name": "Jane",
+      "last_name": "Smith",
+      "phone": "+44-20-7946-0958",
+      "bio": "Senior developer and open-source contributor."
+    }
+  ],
+  "validation_rules": {
+    "required_fields": ["first_name", "last_name"],
+    "phone_pattern": "^\\+?[0-9\\s\\-]{7,15}$"
+  }
+}

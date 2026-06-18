@@ -1,0 +1,19 @@
+base_url: "http://localhost:8085"
+api_url: "https://jsonplaceholder.typicode.com"
+api_timeout: 5
+users:
+  admin:
+    username: "tomsmith"
+    password: "SuperSecretPassword!"
+  regular:
+    username: "user_dev"
+    password: "password123"
+  locked:
+    username: "locked_dev"
+    password: "password123"
+database:
+  host: "localhost"
+  port: 5432
+  name: "vericore_dev"
+  user: "dev_user"
+  pass: "dev_pass"

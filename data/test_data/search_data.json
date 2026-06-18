@@ -1,0 +1,12 @@
+{
+  "keywords": {
+    "basic": "laptop",
+    "advanced": "wireless headphones noise cancelling",
+    "special_chars": "iPhone-13@Pro!!!",
+    "empty_result": "nonexistentproductqueryabc123"
+  },
+  "filters": {
+    "sort_options": ["Price: Low to High", "Price: High to Low", "Newest Arrivals"],
+    "categories": ["Electronics", "Books", "Home & Kitchen"]
+  }
+}

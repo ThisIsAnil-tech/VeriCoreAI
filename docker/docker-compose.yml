@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  test-runner:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: vericore-test-runner
+    environment:
+      - ENV=dev
+      - DRIVER_TYPE=playwright
+      - BROWSER=chrome
+      - HEADLESS=true
+    volumes:
+      - ../reports:/app/reports
+      - ../screenshots:/app/screenshots
+      - ../downloads:/app/downloads
+    command: pytest --driver-type=playwright --browser=chrome --headless=true

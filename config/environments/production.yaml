@@ -1,0 +1,19 @@
+base_url: "https://the-internet.herokuapp.com"
+api_url: "https://jsonplaceholder.typicode.com"
+api_timeout: 15
+users:
+  admin:
+    username: "tomsmith"
+    password: "SuperSecretPassword!"
+  regular:
+    username: "user_production"
+    password: "password123"
+  locked:
+    username: "locked_production"
+    password: "password123"
+database:
+  host: "prod-db.local"
+  port: 5432
+  name: "vericore_prod"
+  user: "prod_user"
+  pass: "prod_pass"

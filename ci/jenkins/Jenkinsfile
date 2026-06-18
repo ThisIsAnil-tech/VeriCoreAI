@@ -1,0 +1,59 @@
+pipeline {
+    agent {
+        dockerfile {
+            filename 'docker/Dockerfile'
+            dir '.'
+            args '-u root:root'
+        }
+    }
+    
+    parameters {
+        choice(name: 'DRIVER_TYPE', choices: ['playwright', 'selenium'], description: 'Driver execution engine')
+        choice(name: 'BROWSER', choices: ['chrome', 'firefox', 'edge'], description: 'Target browser for validation')
+        choice(name: 'ENV', choices: ['dev', 'staging', 'production'], description: 'Target application environment')
+        booleanParam(name: 'HEADLESS', defaultValue: true, description: 'Launch browser in headless state')
+    }
+
+    environment {
+        PYTHONDONTWRITEBYTECODE = '1'
+        PYTHONUNBUFFERED = '1'
+    }
+
+    stages {
+        stage('Environment Check') {
+            steps {
+                sh 'python --version'
+                sh 'pip --version'
+            }
+        }
+
+        stage('Execute Test Suite') {
+            steps {
+                catchError(buildResult: 'SUCCESS', stageResult: 'FAILURE') {
+                    sh "pytest --driver-type=${params.DRIVER_TYPE} --browser=${params.BROWSER} --env=${params.ENV} --headless=${params.HEADLESS}"
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            // Publish PyTest HTML Report
+            publishHTML([
+                allowMissing: false,
+                alwaysLinkToLastBuild: true,
+                keepAll: true,
+                reportDir: 'reports/html-reports',
+                reportFiles: 'report.html',
+                reportName: 'Pytest HTML Report',
+                reportTitles: 'VeriCore Automation Framework Report'
+            ])
+
+            // Publish Allure Report
+            allure includeProperties: false, jdk: '', results: [[path: 'reports/allure-results']]
+
+            // Archive Screenshots on Failures
+            archiveArtifacts artifacts: 'screenshots/*.png,reports/logs/*.log', allowEmptyArchive: true
+        }
+    }
+}
